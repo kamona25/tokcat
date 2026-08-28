@@ -29,7 +29,7 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 handlecusion</string>
 	<key>SUEnableAutomaticChecks</key>
-	<true/>
+	<false/>
 	<key>SUFeedURL</key>
 	<string>https://github.com/handlecusion/tokcat/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>

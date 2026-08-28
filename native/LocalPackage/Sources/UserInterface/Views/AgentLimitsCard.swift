@@ -11,10 +11,10 @@ import SwiftUI
 struct AgentLimitsCard: View {
     var clients: [String] = []
     var agentUsage: AgentUsagePayload?
-    /// Clients with tokens flowing right now (drives the "Live" status).
+    /// Clients with tokens flowing right now (drives the "实时" status).
     var liveClientIds: Set<String> = []
-    var title: String = "Agent limits"
-    var note: String = "OAuth quota"
+    var title: String = "智能体额度"
+    var note: String = "OAuth 订阅额度"
     /// Client tabs show only their own agent; the overview also folds in
     /// agents that report quota but have no local logs yet.
     var includeUnlistedAgents: Bool = true
@@ -25,8 +25,8 @@ struct AgentLimitsCard: View {
         "codex": ["Session", "Weekly"],
         "claude": ["Session", "Weekly"],
         "gemini": ["Pro", "Flash"],
-        "grok": ["Monthly"],
-        "cursor": ["Cursor Models", "Other Models"],
+        "grok": ["每月"],
+        "cursor": ["Cursor 模型", "其他模型"],
     ]
 
     private var snapshots: [String: AgentUsageSnapshot] {
@@ -64,7 +64,7 @@ struct AgentLimitsCard: View {
                     .foregroundStyle(.secondary)
             }
             if visible.isEmpty {
-                Text("No supported agents yet")
+                Text("暂未发现受支持的智能体")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 6)
@@ -139,7 +139,7 @@ struct AgentLimitsCard: View {
                             color: style.color)
                     }
                 } else {
-                    ForEach(Self.limitRows[id] ?? ["Limit"], id: \.self) { label in
+                    ForEach(Self.limitRows[id] ?? ["额度"], id: \.self) { label in
                         limitWindow(
                             label: label, remaining: nil, resetText: nil,
                             color: style.color)
@@ -173,7 +173,7 @@ struct AgentLimitsCard: View {
         label: String, remaining: Double?, resetText: String?, color: Color
     ) -> some View {
         let fill = min(100.0, max(0.0, remaining ?? 0))
-        let leftText = remaining.map { "\(Int(max(0, $0).rounded()))% left" } ?? "No data"
+        let leftText = remaining.map { "剩余 \(Int(max(0, $0).rounded()))%" } ?? "暂无数据"
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text(label)
@@ -224,21 +224,21 @@ struct AgentLimitsCard: View {
               let readAt = readAtParser.date(from: snapshot.updatedAt)
         else { return error }
         let ago = ageFormatter.localizedString(for: readAt, relativeTo: Date())
-        let note = "Last reading \(ago) — the numbers above are from then."
+        let note = "上次读取于 \(ago)，以上为当时数据。"
         return error.isEmpty ? note : "\(error)\n\(note)"
     }
 
     private func statusText(snapshot: AgentUsageSnapshot?, isLive: Bool) -> String {
         // Stale outranks Error: the tile is still showing numbers, and
-        // saying only "Error" next to them would read as their being wrong
+        // saying only "错误" next to them would read as their being wrong
         // rather than old.
-        if snapshot?.stale == true { return "Stale" }
-        if snapshot?.error != nil { return "Error" }
+        if snapshot?.stale == true { return "数据过期" }
+        if snapshot?.error != nil { return "错误" }
         if let windows = snapshot?.windows, !windows.isEmpty {
             return snapshot?.source.uppercased() ?? ""
         }
-        if isLive { return "Live" }
-        return "No quota"
+        if isLive { return "实时" }
+        return "无额度数据"
     }
 
     private func statusColor(snapshot: AgentUsageSnapshot?, isLive: Bool) -> Color {

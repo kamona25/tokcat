@@ -18,13 +18,13 @@ struct SettingsSheet: View {
 
     // Sample labels mirror TRAY_MODE_LABELS in src/lib/settings.ts.
     private static let trayModeLabels: [(TrayMode, String)] = [
-        (.todayTokens, "Today's tokens (50M)"),
-        (.todayCost, "Today's cost ($5.20)"),
-        (.totalTokens, "Total tokens (1.5B)"),
-        (.totalCost, "Total cost ($889)"),
-        (.tokensPerMin, "Tokens / min (12.4K/m)"),
-        (.planPercent, "Plan usage (42%)"),
-        (.hidden, "Icon only"),
+        (.todayTokens, "今日 Token（5000 万）"),
+        (.todayCost, "今日费用（$5.20）"),
+        (.totalTokens, "累计 Token（15 亿）"),
+        (.totalCost, "累计费用（$889）"),
+        (.tokensPerMin, "每分钟 Token（1.24 万/分钟）"),
+        (.planPercent, "套餐用量（42%）"),
+        (.hidden, "仅图标"),
     ]
 
     var body: some View {
@@ -35,7 +35,7 @@ struct SettingsSheet: View {
 
             VStack(spacing: 0) {
                 HStack {
-                    Text("Settings")
+                    Text("设置")
                         .font(.system(size: 14, weight: .bold))
                     Spacer()
                     Button {
@@ -87,7 +87,7 @@ struct SettingsSheet: View {
     // MARK: - Sections
 
     private var menubarTitleSection: some View {
-        section(label: "Menubar title") {
+        section(label: "菜单栏标题") {
             ForEach(Self.trayModeLabels, id: \.0) { mode, label in
                 radioRow(label: label, active: store.settings.trayMode == mode) {
                     store.settings.trayMode = mode
@@ -100,7 +100,7 @@ struct SettingsSheet: View {
 
     // Mirror of PLAN_PROVIDER_OPTIONS in SettingsPanel.tsx.
     private static let planProviderOptions: [(PlanProvider, String)] = [
-        (.auto, "Auto — most constrained"),
+        (.auto, "自动 — 额度最紧张"),
         (.claude, "Claude"),
         (.codex, "Codex"),
         (.grok, "Grok"),
@@ -139,7 +139,7 @@ struct SettingsSheet: View {
 
     private var planSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            section(label: "Plan source") {
+            section(label: "额度来源") {
                 ForEach(Self.planProviderOptions, id: \.0) { provider, label in
                     // Specific providers are only selectable once their
                     // quota has loaded; Auto is always available.
@@ -147,7 +147,7 @@ struct SettingsSheet: View {
                         || planSnapshots[provider.rawValue] != nil
                     disableableRadioRow(
                         label: label,
-                        meta: available ? nil : "no data yet",
+                        meta: available ? nil : "暂无数据",
                         active: store.settings.planProvider == provider,
                         disabled: !available
                     ) {
@@ -160,7 +160,7 @@ struct SettingsSheet: View {
                 group {
                     let labels = windowLabels(for: store.settings.planProvider)
                     if labels.isEmpty {
-                        Text("No windows available yet")
+                        Text("暂时没有可用额度周期")
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, 10)
@@ -177,12 +177,12 @@ struct SettingsSheet: View {
                 }
             }
 
-            section(label: "Display") {
-                radioRow(label: "% used",
+            section(label: "显示方式") {
+                radioRow(label: "已使用百分比",
                          active: store.settings.planDisplayMode == .used) {
                     store.settings.planDisplayMode = .used
                 }
-                radioRow(label: "% left",
+                radioRow(label: "剩余百分比",
                          active: store.settings.planDisplayMode == .left) {
                     store.settings.planDisplayMode = .left
                 }
@@ -193,9 +193,9 @@ struct SettingsSheet: View {
     // MARK: - Cursor usage (opt-in event fetch from cursor.com)
 
     private var cursorUsageSection: some View {
-        section(label: "Cursor usage") {
+        section(label: "Cursor 用量") {
             toggleRow(
-                label: "Fetch from cursor.com",
+                label: "从 cursor.com 获取",
                 isOn: Binding(
                     get: { store.settings.cursorUsage },
                     set: { setCursorUsage($0) }),
@@ -233,9 +233,9 @@ struct SettingsSheet: View {
     }
 
     private var startupSection: some View {
-        section(label: "Startup") {
+        section(label: "启动") {
             toggleRow(
-                label: "Launch at login",
+                label: "登录时启动",
                 isOn: Binding(
                     get: { store.settings.autostart },
                     set: { store.setAutostart($0) }),
@@ -251,18 +251,18 @@ struct SettingsSheet: View {
     }
 
     private var menubarIconSection: some View {
-        section(label: "Menubar icon") {
+        section(label: "菜单栏图标") {
             toggleRow(
-                label: "Animate based on token usage",
+                label: "根据 Token 用量播放动画",
                 isOn: Binding(
                     get: { store.settings.animateTray },
                     set: { store.settings.animateTray = $0 }))
             if store.settings.animateTray {
-                radioRow(label: "Spinning cat",
+                radioRow(label: "旋转小猫",
                          active: store.settings.animationStyle == .cat) {
                     store.settings.animationStyle = .cat
                 }
-                radioRow(label: "Party parrot",
+                radioRow(label: "派对鹦鹉",
                          active: store.settings.animationStyle == .parrot) {
                     store.settings.animationStyle = .parrot
                 }
@@ -271,9 +271,9 @@ struct SettingsSheet: View {
     }
 
     private var liveTraceSection: some View {
-        section(label: "Live trace") {
+        section(label: "实时追踪") {
             toggleRow(
-                label: "Split by agent / model",
+                label: "按智能体/模型细分",
                 isOn: Binding(
                     get: { store.settings.detailedTrace },
                     set: { store.settings.detailedTrace = $0 }))
@@ -281,9 +281,9 @@ struct SettingsSheet: View {
     }
 
     private var aboutSection: some View {
-        section(label: "About") {
+        section(label: "关于") {
             HStack {
-                Text("Version")
+                Text("版本")
                     .font(.system(size: 12))
                 Spacer()
                 Text(store.appVersion)
@@ -300,7 +300,7 @@ struct SettingsSheet: View {
                 updates.checkForUpdates()
             } label: {
                 HStack {
-                    Text("Check for updates…")
+                    Text("检查更新…")
                         .font(.system(size: 12))
                     Spacer()
                 }
@@ -318,7 +318,7 @@ struct SettingsSheet: View {
         Button {
             NSApp.terminate(nil)
         } label: {
-            Text("Quit Tokcat")
+            Text("退出 Tokcat")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(.red)
                 .frame(maxWidth: .infinity)
@@ -364,7 +364,7 @@ struct SettingsSheet: View {
     }
 
     /// radioRow variant with a disabled state and an inline meta note
-    /// ("· no data yet"), mirroring the plan-source rows.
+    /// ("· 暂无数据"), mirroring the plan-source rows.
     private func disableableRadioRow(
         label: String, meta: String?, active: Bool, disabled: Bool,
         action: @escaping () -> Void

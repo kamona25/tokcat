@@ -55,7 +55,10 @@ targets:
         # GitHub release. SUPublicEDKey is the production public key (the
         # private half lives in the login keychain, account "tokcat", plus
         # the SPARKLE_PRIVATE_KEY GitHub secret used by sign_update in CI).
+        # This fork is a locally built Simplified Chinese edition. Disable
+        # automatic upstream updates so Sparkle does not replace it with the
+        # upstream English build. Manual update checks remain available.
         SUFeedURL: https://github.com/handlecusion/tokcat/releases/latest/download/appcast.xml
         SUPublicEDKey: 73X+D63w154FiIFy5DlPrKatFI1bwvZtyN/7ZTdaMiI=
-        SUEnableAutomaticChecks: true
+        SUEnableAutomaticChecks: false
         SUScheduledCheckInterval: 3600

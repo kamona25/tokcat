@@ -30,8 +30,8 @@ struct ContributionGraph3D: View {
                     onHover: { hover = $0 })
 
                 HStack(spacing: 6) {
-                    cameraButton("Fit", color: accent) { controller.fit?() }
-                    cameraButton("Reset", color: .secondary) {
+                    cameraButton("适应窗口", color: accent) { controller.fit?() }
+                    cameraButton("重置", color: .secondary) {
                         controller.reset?()
                     }
                 }
@@ -74,7 +74,7 @@ struct ContributionGraph3D: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(Formatters.formatMonthDay(hover.date))
                 .font(.system(size: 11, weight: .semibold))
-            Text("\(Formatters.humanizeTokens(hover.tokens)) tokens")
+            Text("\(Formatters.humanizeTokens(hover.tokens)) Token")
                 .font(.system(size: 11))
             Text(Formatters.formatCost(hover.cost))
                 .font(.system(size: 11))

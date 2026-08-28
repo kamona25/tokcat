@@ -32,7 +32,7 @@ struct UsageBarChart: View {
                 VStack(alignment: .leading, spacing: 2) {
                     CardHeading(text: title)
                     // 3D shows the whole year, not the last-30-days window.
-                    Text(is3D ? "Full year" : subtitle)
+                    Text(is3D ? "全年" : subtitle)
                         .font(.system(size: 11))
                         .foregroundStyle(.tertiary)
                 }
@@ -205,7 +205,7 @@ struct UsageBarChart: View {
             Text(Formatters.formatMonthDay(bar.date))
                 .font(.system(size: 11, weight: .semibold))
             HStack(spacing: 8) {
-                Text("\(NumberText.exactTokens(bar.totalTokens)) tokens")
+                Text("\(NumberText.exactTokens(bar.totalTokens)) Token")
                     .layoutPriority(1)
                 Spacer(minLength: 4)
                 Text(Formatters.formatCost(bar.totalCost))

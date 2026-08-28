@@ -81,7 +81,7 @@ public struct DashboardRootView: View {
             statusBox {
                 ProgressView()
                     .controlSize(.small)
-                Text("Collecting usage from local logs…")
+                Text("正在收集本地日志中的用量…")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
@@ -89,13 +89,13 @@ public struct DashboardRootView: View {
             statusBox {
                 Image(systemName: "exclamationmark.triangle")
                     .foregroundStyle(.orange)
-                Text("Error: \(error)")
+                Text("错误：\(error)")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
         } else {
             statusBox {
-                Text("No usage data found yet.")
+                Text("暂未发现用量数据。")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
@@ -111,8 +111,8 @@ public struct DashboardRootView: View {
     private func overviewStack(_ stats: Stats) -> some View {
         VStack(spacing: 12) {
             UsageBarChart(
-                title: "Token Usage",
-                subtitle: "Stacked by agent",
+                title: "Token 用量",
+                subtitle: "按智能体堆叠",
                 bars: store.overviewBars,
                 clientIds: store.presentClients,
                 stats: stats)
@@ -135,11 +135,11 @@ public struct DashboardRootView: View {
                 agentUsage: store.visibleAgentUsage,
                 liveClientIds: liveClientIds,
                 title: "\(ClientRegistry.style(for: clientId).displayName) limits",
-                note: "Session / weekly / model limits",
+                note: "会话 / 周 / 模型额度",
                 includeUnlistedAgents: false)
             UsageBarChart(
-                title: "Token Usage",
-                subtitle: "Local token history",
+                title: "Token 用量",
+                subtitle: "本地 Token 历史",
                 bars: store.activeBars,
                 clientIds: [clientId],
                 stats: stats)
