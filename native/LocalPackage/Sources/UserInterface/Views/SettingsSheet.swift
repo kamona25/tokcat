@@ -105,6 +105,7 @@ struct SettingsSheet: View {
         (.codex, "Codex"),
         (.grok, "Grok"),
         (.cursor, "Cursor"),
+        (.kimi, "Kimi Code"),
     ]
 
     /// Snapshots for plan-capable providers that actually have windows right

@@ -25,6 +25,7 @@ public enum PlanProvider: String, Sendable, Codable, CaseIterable {
     case codex
     case grok
     case cursor
+    case kimi
 }
 
 public enum PlanDisplayMode: String, Sendable, Codable, CaseIterable {
@@ -35,7 +36,7 @@ public enum PlanDisplayMode: String, Sendable, Codable, CaseIterable {
 // Providers that expose a plan/quota cap, so a "% used / % left" is
 // meaningful. Purely log-parsed clients (gemini, copilot, …) only report
 // cumulative tokens and are intentionally excluded.
-public let planCapableProviders: [String] = ["claude", "codex", "grok", "cursor"]
+public let planCapableProviders: [String] = ["claude", "codex", "grok", "cursor", "kimi"]
 
 // Short labels shown in the (text-only) menubar title.
 public let planProviderLabels: [String: String] = [
@@ -43,6 +44,7 @@ public let planProviderLabels: [String: String] = [
     "codex": "Codex",
     "grok": "Grok",
     "cursor": "Cursor",
+    "kimi": "Kimi",
 ]
 
 public struct PlanSelection: Sendable, Equatable {

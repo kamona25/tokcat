@@ -27,6 +27,7 @@ struct AgentLimitsCard: View {
         "gemini": ["Pro", "Flash"],
         "grok": ["每月"],
         "cursor": ["Cursor 模型", "其他模型"],
+        "kimi": ["5 小时", "周额度"],
     ]
 
     private var snapshots: [String: AgentUsageSnapshot] {

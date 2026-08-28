@@ -14,7 +14,7 @@ import Foundation
 public final class QuotaStore: ObservableObject {
     /// How stale the snapshot may be when the popover opens before we
     /// re-fetch. Mirrors POPOVER_MAX_AGE_MS in useAgentUsage.ts: five
-    /// minutes, because a full refresh is four upstream calls plus three
+    /// minutes, because a full refresh fans out to several upstream calls
     /// subprocess spawns, and the 30-minute cadence must keep meaning
     /// something during an active session.
     public static let staleAfterSeconds: TimeInterval = 5 * 60
@@ -48,7 +48,7 @@ public final class QuotaStore: ObservableObject {
     var pendingUserRefresh = false
 
     /// The provider fan-out, injectable so the refresh state machine can be
-    /// tested without four upstream calls. Production never replaces it; it
+    /// tested without real upstream calls. Production never replaces it; it
     /// is not public, so nothing outside this module can.
     var runProviders: @Sendable () async -> AgentUsagePayload = {
         await AgentQuota.run()
@@ -85,7 +85,7 @@ public final class QuotaStore: ObservableObject {
 
     // MARK: - Refresh
 
-    /// Run the four providers concurrently off-main and publish the result.
+    /// Run the providers concurrently off-main and publish the result.
     ///
     /// Best-effort: a call while a fetch is in flight is dropped, which is
     /// what the automatic callers want. Use `refreshNow()` for a press the
